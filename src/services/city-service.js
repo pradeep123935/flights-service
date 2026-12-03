@@ -6,7 +6,7 @@ const cityRepository = new CityRepository();
 
 async function createCity(data) {
   try {
-    const city = cityRepository.create(data);
+    const city = await cityRepository.create(data);
     return city;
   } catch (err) {
     if (

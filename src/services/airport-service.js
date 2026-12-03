@@ -6,7 +6,7 @@ const airportRepository = new AirportRepository();
 
 async function createAirport(data) {
   try {
-    const airport = airportRepository.create(data);
+    const airport = await airportRepository.create(data);
     return airport;
   } catch (err) {
     if (

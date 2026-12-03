@@ -11,6 +11,7 @@ router.use("/airplanes", airplaneRoutes);
 router.use("/city", cityRoutes);
 router.use("/airport", airportRoutes);
 router.use("/flight", flightRoutes);
+router.use("/inventory", require("./inventory-routes"));
 router.get("/info", InfoController.info);
 
 module.exports = router;

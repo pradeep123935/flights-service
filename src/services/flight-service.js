@@ -7,7 +7,7 @@ const flightRepository = new FlightRepository();
 
 async function createFlight(data) {
   try {
-    const flight = flightRepository.create(data);
+    const flight = await flightRepository.create({ ...data, availableSeats: data.totalSeats });
     return flight;
   } catch (err) {
     if (
@@ -21,7 +21,7 @@ async function createFlight(data) {
       throw new AppError(explanation, StatusCodes.BAD_REQUEST);
     }
     throw new AppError(
-      "cannot create a new Airport object",
+      "cannot create a flight",
       StatusCodes.INTERNAL_SERVER_ERROR
     );
   }
@@ -32,20 +32,20 @@ async function getAllFlights(query) {
   let sortFields = [];
   let endingTripTime = " 23:59:59";
   if (query.trips) {
-    [departureAirportId, arrivalAirportId] = query.trips.split("-");
+    const [departureAirportId, arrivalAirportId] = query.trips.split("-");
     customFilter.departureAirportId = departureAirportId;
     customFilter.arrivalAirportId = arrivalAirportId;
   }
 
   if (query.price) {
-    [minPrice, maxPrice] = query.price.split("-");
+    const [minPrice, maxPrice] = query.price.split("-");
     customFilter.price = {
       [Op.between]: [minPrice, maxPrice == undefined ? 20000 : maxPrice],
     };
   }
 
   if (query.travellers) {
-    customFilter.totalSeats = {
+    customFilter.availableSeats = {
       [Op.gte]: query.travellers,
     };
   }
